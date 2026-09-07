@@ -1,6 +1,6 @@
 {
   "name": "@reflector-network/reflector-website",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Documentation website / Reflector / decentralized price oracle for Stellar Network",
   "scripts": {
@@ -13,7 +13,7 @@
   "dependencies": {
     "@albedo-link/intent": "^0.13.0",
     "@creit.tech/stellar-wallets-kit": "1.8.0",
-    "@reflector/contract-client": "2.0.0",
+    "@reflector/contract-client": "2.1.0",
     "@stellar-expert/formatter": "3.2.0",
     "@stellar-expert/ui-framework": "3.0.1",
     "@stellar/stellar-sdk": "17.0.1",
