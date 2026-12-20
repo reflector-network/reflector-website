@@ -1,5 +1,5 @@
 import React from 'react'
-import LivePriceUpdates from '../live/live-price-updates'
+import LiveFeedPanel from '../live/live-feed-panel'
 
 export default function GettingStartedView() {
     return <div>
@@ -58,7 +58,7 @@ export default function GettingStartedView() {
                 </p>
                 <p>
                     Reflector oracles are deployed on both Stellar Testnet and Public networks. Play around with them, test your code and
-                    then seamlessly switch to Pubnet once ready — just update the contract address, and that's it.
+                    then seamlessly switch to Mainnet once ready — just update the contract address, and that's it.
                 </p>
                 <p>
                     Our price feeds receive updates every 5 minutes. Since Reflector oracles operate non-stop, price data is written
@@ -72,8 +72,8 @@ export default function GettingStartedView() {
                 </p>
             </div>
             <div className="column column-50">
-                <div className="segment blank">
-                    <LivePriceUpdates/>
+                <div className="segment blank docs-live-feed">
+                    <LiveFeedPanel/>
                 </div>
             </div>
         </div>

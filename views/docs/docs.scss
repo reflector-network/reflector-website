@@ -2,4 +2,12 @@
   p {
     text-indent: 1.2em;
   }
+
+  //live feed panel nested inside the docs segment - avoid doubled side padding on narrow screens
+  @media (max-width: $responsive-mobile-browser-width) {
+    .segment.docs-live-feed {
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+    }
+  }
 }

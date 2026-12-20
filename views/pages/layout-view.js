@@ -55,7 +55,7 @@ export default function LayoutView({children}) {
 const mainMenuItems = [
     ['About', '/'],
     ['Pulse', '/pulse'],
-    /*['Beam', '/beam'],*/
+    ['Beam', '/beam'],
     ['Flare', '/flare'],
     ['Docs', '/docs'],
     ['DAO', '/dao/blueprint']

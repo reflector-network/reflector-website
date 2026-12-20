@@ -1,11 +1,14 @@
-import React, {useEffect, useState} from 'react'
-import PageLayoutView from '../pages/page-layout-view'
-import {fetchOracleConfig} from '../contract/oracle-contract-data'
-import OracleNetworkSelector from './oracle-network-selector'
-import {OracleSource, OracleDescription} from '../contract/oracle-source'
-import {CopyToClipboard} from '@stellar-expert/ui-framework'
-import OracleContractInfo from './oracle-contract-info'
-import OracleLayout from "./oracle-layout-view";
+import React, {useState} from 'react'
+import {usePageMetadata} from '@stellar-expert/ui-framework'
+import {OracleDescription, OracleSource} from '../contract/oracle-source'
+import {BeamDescription, PulseDescription} from './oracle-layout-view'
+import NetworkSwitch from './network-switch'
+import PriceList from './price-list'
+import {ContractLink, useOracleProps} from './oracle-props'
+import {formatUtcTime, listPriceOracles, useLatestPrices, useOracleConfig} from './oracle-feed-hooks'
+import './oracle-pages.scss'
+
+const latestPricesLimit = 5
 
 export function AllPulseFeedsView() {
     return <AllFeedsView type="pulse"/>
@@ -20,68 +23,65 @@ export function AllBeamFeedsView() {
  * @returns {JSX.Element}
  */
 export default function AllFeedsView({type}) {
-    const [config, setConfig] = useState()
     const [network, setNetwork] = useState('public')
+    const config = useOracleConfig(network)
+    const oracles = listPriceOracles(config, type === 'beam' ? 'oracle_beam' : 'oracle')
+    const title = type === 'beam' ? 'Beam' : 'Pulse'
+    usePageMetadata({
+        title: `${title} oracles`,
+        description: `Reflector ${title} price oracles for Stellar Network`
+    })
 
-    useEffect(() => {
-        fetchOracleConfig(network)
-            .then(config => {
-                setConfig(config)
-            })
-    }, [network])
-    let oracles
-    if (config) {
-        oracles = Object.values(config.contracts)
-            .filter(contract => contract.type === (type === 'beam' ? 'oracle_beam' : 'oracle'))
-            .map((contract, i) => <div>
-                {i > 0 && <hr className="flare space"/>}
-                <ContractRow {...{key: contract.contractId, contract, network}}/>
-            </div>)
-    }
-
-    return <OracleLayout type={type}>
-        <div>
-            <div className="dual-layout" style={{width: '100%'}}>
-                <div>
-                    <h2>/ {type.toUpperCase()} Oracles</h2>
-                </div>
-                <div style={{paddingTop: '1.5em'}}>
-                    <div className="space desktop-only"/>
-                    <OracleNetworkSelector onChange={setNetwork}/>
-                </div>
-            </div>
-            <hr className="flare"/>
-            <div>
-                {oracles ? <>
-                    {oracles.length > 0 ? oracles :
-                        <div className="dimmed text-center space text-small">(no {type} oracles available)</div>}
-                </> : <div className="loader"/>}
-            </div>
+    return <div className="container oracle-page">
+        <div className="oracle-page-header">
+            <h1>/ {title} oracles</h1>
+            <NetworkSwitch value={network} onChange={setNetwork}/>
         </div>
-    </OracleLayout>
+        <hr className="flare"/>
+        <div className="oracle-type-description">
+            {type === 'beam' ? <BeamDescription/> : <PulseDescription/>}
+        </div>
+        <div className="oracle-cards">
+            {!config ? <div className="loader"/> :
+                oracles.length ?
+                    oracles.map(contract => <OracleCard key={contract.contractId} contract={contract} network={network}/>) :
+                    <div className="dimmed text-center space text-small">(no {type} oracles available)</div>}
+        </div>
+    </div>
 }
 
-function ContractRow({contract, network}) {
-    return <div className="space">
-        <a href={`/oracles/${network}/${contract.contractId}`} key={contract.contractId}>
-            <h3><OracleSource oracle={contract}/> <i className="icon-arrow-right-circle"/></h3>
-        </a>
-        <div>
-            <OracleDescription oracle={contract}/>
-        </div>
-        <div className="text-small micro-space">
-            <div>
-                <span className="dimmed">Contract: </span>
-                <code className="word-break">{contract.contractId}</code><CopyToClipboard text={contract.contractId}/>
+function OracleCard({contract, network}) {
+    const latest = useLatestPrices(contract, network)
+    const props = useOracleProps(contract, network)
+    const link = `/oracles/${network}/${contract.contractId}`
+    const feeds = Math.max(contract.assets?.length || 0, latest?.prices.length || 0)
+    const more = latest ? feeds - Math.min(latest.prices.length, latestPricesLimit) : 0
+    return <article className="segment oracle-card">
+        <div className="oracle-card-main">
+            <h2><a href={link}><OracleSource oracle={contract}/></a></h2>
+            <p><OracleDescription oracle={contract}/></p>
+            <ContractLink contractId={contract.contractId} network={network}/>
+            <div className="oracle-card-actions">
+                <a href={link} className="oracle-button primary">View {feeds} price feeds →</a>
+                {contract.type === 'oracle' &&
+                    <a href={`/docs/interface?network=${network}&contract=${contract.contractId}`} className="oracle-button">
+                        <i className="icon-puzzle"/> Use it in your contract
+                    </a>}
             </div>
-            <OracleContractInfo contract={contract} network={network}/>
         </div>
-        {contract.type === 'oracle' &&
-            <div className="desktop-right text-small">
-                <div className="mobile-only micro-space"/>
-                <a href={`/docs/interface?network=${network}&contract=${contract.contractId}`}><i
-                    className="icon-puzzle"/> USE IT IN YOUR CONTRACT</a>
-            </div>}
-        <div className="mobile-only micro-space"/>
-    </div>
+        <dl className="oracle-card-props">
+            {props.map(([label, value]) => <React.Fragment key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+            </React.Fragment>)}
+        </dl>
+        <div className="oracle-card-prices">
+            <div className="oracle-card-prices-header">
+                <span>LATEST PRICES</span>
+                <span className="text-monospace">{formatUtcTime(latest?.timestamp)} UTC</span>
+            </div>
+            <PriceList latest={latest} limit={latestPricesLimit}/>
+            {more > 0 && <a className="oracle-card-more" href={link}>… and {more} more</a>}
+        </div>
+    </article>
 }

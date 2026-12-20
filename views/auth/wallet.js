@@ -1,23 +1,18 @@
-import {
-    StellarWalletsKit,
-    WalletNetwork,
-    FreighterModule,
-    AlbedoModule,
-    LobstrModule,
-    xBullModule,
-    ALBEDO_ID,
-    ModalThemes
-} from '@creit.tech/stellar-wallets-kit'
+import {StellarWalletsKit, Networks, SwkAppDarkTheme} from '@creit.tech/stellar-wallets-kit'
+import {AlbedoModule, ALBEDO_ID} from '@creit.tech/stellar-wallets-kit/modules/albedo'
+import {VarialModule} from '@creit.tech/stellar-wallets-kit/modules/varial'
+import {LobstrModule} from '@creit.tech/stellar-wallets-kit/modules/lobstr'
+import {xBullModule} from '@creit.tech/stellar-wallets-kit/modules/xbull'
+import './wallet.scss'
 
-const network = WalletNetwork.PUBLIC
-
-const kit = new StellarWalletsKit({
-    network,
-    theme: ModalThemes.DARK,
+//wallets kit v2 is a static singleton configured once
+StellarWalletsKit.init({
+    network: Networks.PUBLIC,
+    theme: SwkAppDarkTheme,
     selectedWalletId: ALBEDO_ID,
     modules: [
         new AlbedoModule(),
-        new FreighterModule(),
+        new VarialModule(),
         new LobstrModule(),
         new xBullModule()
     ]
@@ -27,7 +22,7 @@ let connected
 
 /**
  * @param {'default'|'enforceWalletSelection'|'readonly'} mode
- * @return {Promise<{address: string, kit: StellarWalletsKit}>}
+ * @return {Promise<{address: string, kit: typeof StellarWalletsKit}>}
  */
 export function connectWalletsKit(mode = 'default') {
     if (mode === 'readonly') {
@@ -35,19 +30,18 @@ export function connectWalletsKit(mode = 'default') {
         if (address)
             return Promise.resolve({address, kit: null})
     }
-    return new Promise((resolve, reject) => {
-        if (connected && mode !== 'enforceWalletSelection')
-            return resolve(connected)
-        kit.openModal({
-            onWalletSelected: async (selected) => {
-                kit.setWallet(selected.id)
-                const {address} = await kit.getAddress()
-                localStorage.setItem('authenticated', address)
-                connected = {kit, address}
-                resolve(connected)
-            }
+    if (connected && mode !== 'enforceWalletSelection')
+        return Promise.resolve(connected)
+    return StellarWalletsKit.authModal()
+        .then(({address}) => {
+            localStorage.setItem('authenticated', address)
+            connected = {kit: StellarWalletsKit, address}
+            return connected
         })
-    })
+        .catch(e => {
+            //the kit rejects with plain {code, message} objects, including when the user closes the modal
+            throw new Error(e?.message || 'Failed to connect the wallet')
+        })
 }
 
 export function getCurrentAccount() {

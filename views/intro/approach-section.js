@@ -9,7 +9,7 @@ export default function ApproachSection() {
                 <div className="approach row highlights">
                     <div className="column">
                         <h2 className="text-center hero-text">DISTINCT APPROACH</h2>
-                        <div className="hero-description text-center">better than oracles built with the widely utilized request-response model</div>
+                        <div className="hero-description text-center space">fine-tuned specifically for Stellar network</div>
                         <div className="double-space mobile-only"/>
                     </div>
                     <div className="column column-40">

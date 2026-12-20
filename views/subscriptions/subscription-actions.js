@@ -58,7 +58,10 @@ export async function depositToSubscription(id, amount) {
  */
 async function createClient(readonly = false) {
     const {address, kit} = await connectWalletsKit(readonly ? 'readonly' : 'default')
-        .catch(e => notify({type: 'error', message: e.message}))
+        .catch(e => {
+            notify({type: 'error', message: e.message})
+            return {}
+        })
     if (!address)
         throw new Error('Authentication required. Please log in.')
     return new FlareClient({

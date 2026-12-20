@@ -1,9 +1,13 @@
 import React from 'react'
+import LiveFleet from './live-fleet'
+import PriceTicker from './price-ticker'
 import './promo-section.scss'
 
 export default function PromoSection() {
     return <section className="screen-type-1">
-        <div className="section-bg" style={{backgroundImage: 'url(images/bg-triangles.jpg)', top: '-8vh', bottom: '-5vh'}}/>
+        <div className="section-bg" style={{backgroundImage: 'url(images/bg-triangles.jpg)', top: '-8vh', bottom: '-5vh'}}>
+            <PriceTicker/>
+        </div>
         <div className="container">
             <div className="group animate__animated animate__fadeInUp">
                 <div className="row">
@@ -17,17 +21,20 @@ export default function PromoSection() {
                             </div>
                             <div className="double-space mobile-only"/>
                             <div className="double-space mobile-only"/>
-                            <h1 className="sub-hero-text mobile-center">
-                                Perfect fit for
-                                <div className="case-scroller">
-                                    <div>algorithmic stablecoins</div>
-                                    <div>lending/borrowing</div>
-                                    <div>financial derivatives</div>
-                                    <div>asset management</div>
-                                    <div>insurance</div>
-                                    <div>algorithmic stablecoins</div>
-                                </div>
-                            </h1>
+                            <div>
+                                <h1 className="sub-hero-text mobile-center">
+                                    Perfect fit for
+                                    <div className="case-scroller">
+                                        <div>algorithmic stablecoins</div>
+                                        <div>lending/borrowing</div>
+                                        <div>financial derivatives</div>
+                                        <div>asset management</div>
+                                        <div>insurance</div>
+                                        <div>algorithmic stablecoins</div>
+                                    </div>
+                                </h1>
+                                <LiveFleet/>
+                            </div>
                             <div className="double-space mobile-only"/>
                         </div>
                     </div>

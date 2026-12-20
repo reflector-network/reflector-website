@@ -1,0 +1,642 @@
+@import '../mixins';
+
+.container.oracle-page {
+  max-width: 1400px;
+  padding-top: 10.4rem;
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    padding-top: 7.4rem;
+  }
+
+  hr.flare {
+    max-width: none;
+    margin: 1.4rem 0 2rem;
+  }
+
+  dt {
+    color: #a3b3b8;
+  }
+
+  dd {
+    margin: 0;
+    padding: 0;
+  }
+
+  .streaming-indicator {
+    font-size: 1.1rem;
+    margin: 0 0 0 0.4rem;
+    vertical-align: middle;
+  }
+}
+
+.oracle-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.4rem 4rem;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3.4rem, 3.6vw, 4.8rem);
+  }
+}
+
+.oracle-type-description > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(38rem, 100%), 1fr));
+  gap: 1rem 5.6rem;
+  color: #dde5e8;
+
+  p {
+    margin: 0;
+  }
+}
+
+.oracle-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  margin-top: 3.2rem;
+}
+
+.oracle-card.segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.6rem 5.2rem;
+  padding: 2.6rem 3.4rem 4.4rem;
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    padding: 2.2rem 2rem 4rem;
+  }
+}
+
+.oracle-card-main {
+  flex: 3 1 40rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    margin: 0;
+    font-size: 3.1rem;
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 1rem 0 1.4rem;
+    max-width: 60ch;
+  }
+}
+
+.contract-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  font-size: 1.4rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.2rem;
+    word-break: break-all;
+  }
+}
+
+.oracle-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: auto;
+  padding-top: 2.2rem;
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    .oracle-button {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+}
+
+.oracle-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.6rem;
+  padding: 0 2rem;
+  border: 1px solid var(--color-highlight);
+  font: 400 1.7rem $font-face-header;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+
+  &.primary {
+    background: var(--color-highlight);
+    color: #06262e;
+
+    &:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #06262e;
+    }
+  }
+}
+
+.oracle-card-props {
+  flex: 1 1 23rem;
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem 1.8rem;
+  align-content: start;
+  font-size: 1.4rem;
+}
+
+.oracle-card-prices {
+  flex: 1 1 26rem;
+  min-width: 0;
+
+  .price-row {
+    align-items: baseline;
+    padding: 0.6rem 0;
+  }
+
+  .price-list .loader {
+    margin: 4em auto;
+  }
+}
+
+.oracle-card-prices-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-alt-border);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: #a3b3b8;
+
+  .text-monospace {
+    letter-spacing: 0;
+  }
+}
+
+.oracle-card-more {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin-left: auto;
+  min-height: 3.2rem;
+  font-size: 1.2rem;
+  color: #a3b3b8;
+}
+
+.oracle-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+
+  > .segment {
+    padding: 2.4rem 3.4rem 4.2rem;
+
+    @media (max-width: $responsive-mobile-browser-width) {
+      padding: 2rem 2rem 4rem;
+    }
+  }
+}
+
+.segment.oracle-details-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 5.6rem;
+}
+
+.oracle-details-title {
+  flex: 2 1 48rem;
+  min-width: 0;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 3vw, 4rem);
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 1.2rem 0;
+  }
+}
+
+.oracle-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.2rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+}
+
+.oracle-details-info {
+  flex: 1 1 38rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: 0.6rem 2.4rem;
+    font-size: 1.4rem;
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-alt-border);
+    }
+  }
+}
+
+.oracle-details-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.8rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 4.4rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.oracle-feed-explorer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2.4rem 2.8rem;
+
+  > .segment {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.segment.oracle-assets {
+  flex: 1 1 28rem;
+  padding: 2.2rem 2.2rem 4rem;
+}
+
+.oracle-assets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 0.8rem 1rem;
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  .text-monospace {
+    font-size: 1.2rem;
+    color: #a3b3b8;
+  }
+}
+
+.oracle-assets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 100rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #3d5d66 transparent;
+
+  button {
+    @include plain-button;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    min-height: 4.6rem;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+
+    &:hover {
+      border-color: var(--color-alt-border);
+    }
+
+    &.active {
+      --btn-bg: rgba(8, 181, 229, 0.18);
+      border-color: var(--color-highlight);
+    }
+
+    b {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font: 400 1.8rem $font-face-header;
+    }
+  }
+}
+
+.oracle-asset-price {
+  flex-shrink: 0;
+  text-align: right;
+  line-height: 1.2;
+
+  > span:first-child {
+    display: block;
+    font-family: $font-face-mono;
+    font-size: 1.4rem;
+  }
+
+  .price-change {
+    font-size: 1.1rem;
+    color: #a3b3b8;
+  }
+}
+
+.segment.oracle-chart {
+  flex: 3 1 60rem;
+  padding: 2.4rem 3.4rem 4.6rem;
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    flex-basis: 100%;
+    padding: 2rem 2rem 4rem;
+  }
+}
+
+.oracle-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 3.2rem;
+
+  .update-countdown {
+    flex: 0 1 24rem;
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    .update-countdown {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+.oracle-chart-symbol {
+  h2 {
+    font-size: 2.6rem;
+  }
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    flex: 1 1 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+  }
+}
+
+.oracle-chart-price {
+  font-size: clamp(2.8rem, 3.2vw, 4.4rem);
+  line-height: 1.15;
+
+  .price-fraction {
+    font-size: 0.6em;
+  }
+
+  .price-base {
+    font-size: 0.5em;
+    color: #a3b3b8;
+  }
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    font-size: 2.4rem;
+    white-space: nowrap;
+  }
+}
+
+.price-chart {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.2rem;
+}
+
+.price-chart-empty {
+  margin-top: 2.2rem;
+  height: 24rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-chart-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 24rem;
+  cursor: crosshair;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+.price-chart-grid {
+  fill: none;
+  stroke: var(--color-alt-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.price-chart-fill {
+  fill: rgba(8, 181, 229, 0.12);
+}
+
+.price-chart-line {
+  fill: none;
+  stroke: var(--color-highlight);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.price-chart-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #6f95a0;
+  pointer-events: none;
+}
+
+.price-chart-point {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.7rem 0 0 -0.7rem;
+  border-radius: 50%;
+  background: var(--color-highlight);
+  border: 2px solid var(--color-alt-bg);
+  pointer-events: none;
+}
+
+.price-chart-tooltip {
+  position: absolute;
+  left: 0;
+  top: -0.6rem;
+  padding: 0.3rem 0.8rem;
+  background: #0d2a31;
+  border: 1px solid #3d5d66;
+  font-size: 1.2rem;
+  white-space: nowrap;
+  pointer-events: none;
+
+  .dimmed {
+    color: #a3b3b8;
+  }
+}
+
+.price-chart-y {
+  flex: none;
+  height: 24rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.6rem 0;
+  box-sizing: border-box;
+  font-size: 1.1rem;
+  color: #a3b3b8;
+  text-align: right;
+}
+
+.price-chart-x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  padding-right: 6.4rem;
+  font-size: 1.1rem;
+  color: #a3b3b8;
+}
+
+.oracle-chart-stats {
+  margin: 2.2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1.2rem 2.4rem;
+
+  dt {
+    display: block;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+  }
+
+  dd {
+    display: block;
+    margin: 0.2rem 0 0;
+    font-size: 1.7rem;
+  }
+}
+
+.oracle-history-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 2.4rem;
+  margin-top: 2.6rem;
+
+  h3 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 4.4rem;
+    font-size: 1.4rem;
+  }
+}
+
+.oracle-history {
+  max-height: 31.8rem;
+  overflow: auto;
+  border-top: 1px solid var(--color-alt-border);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #3d5d66 transparent;
+
+  table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 1.4rem;
+  }
+
+  th, td {
+    padding: 0.8rem;
+    border: none;
+    border-bottom: 1px solid #25444c;
+    font-weight: 300;
+    text-align: right;
+    background: none;
+
+    &:first-child {
+      padding-left: 0;
+      text-align: left;
+    }
+
+    &:last-child {
+      padding-right: 0.8rem;
+    }
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-alt-bg);
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    color: #a3b3b8;
+    border-bottom-color: var(--color-alt-border);
+  }
+
+  tbody th {
+    color: #c5d0d4;
+  }
+
+  td:last-child {
+    font-size: 1.3rem;
+    color: #c5d0d4;
+  }
+}
+
+.oracle-details > .segment.oracle-type-description {
+  padding: 2.2rem 3.4rem 4rem;
+  font-size: 1.5rem;
+
+  @media (max-width: $responsive-mobile-browser-width) {
+    padding: 2rem 2rem 4rem;
+  }
+}

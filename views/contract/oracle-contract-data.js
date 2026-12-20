@@ -99,7 +99,7 @@ function resolveContractAsset(network, allAssets, contractAsset) {
         for (let a of allAssets) {
             if (a.type === 1) {
                 const contractAddress = resolveAssetContractAddress(network, a.code)
-                assetMapCache.set(contractAddress, a.code)
+                assetMapCache.set(network + contractAddress, a.code)
                 if (contractAddress === contractAsset) {
                     res = a.code
                 }
@@ -107,6 +107,63 @@ function resolveContractAsset(network, allAssets, contractAsset) {
         }
     }
     return res
+}
+
+//contract IDs are network-specific, so a single cache serves both networks
+const contractAssetCodes = new Map() //contract address -> asset code from the metadata (null if the token has none)
+const pendingAssetCodes = new Map() //contract address -> metadata request promise
+
+/**
+ * Load asset codes of the contract-based (SEP-41) oracle assets from StellarExpert asset metadata
+ * @param {string} network
+ * @param {{code: string, type: number}[]} assets - assets from the oracle config
+ * @return {Promise} - Never rejects, so a metadata failure doesn't block prices (unresolved codes are retried on the next call)
+ */
+export function loadContractAssetCodes(network, assets) {
+    const contracts = (assets || [])
+        .filter(a => a.type === 1 && isValidContract(a.code))
+        .map(a => a.code)
+    const missing = contracts.filter(id => !contractAssetCodes.has(id) && !pendingAssetCodes.has(id))
+    for (let i = 0; i < missing.length; i += 50) {
+        const batch = missing.slice(i, i + 50)
+        const request = fetch(`${window.explorerApiOrigin}/explorer/${network}/asset/meta${stringifyQuery({asset: batch})}`)
+            .then(res => {
+                if (!res.ok)
+                    throw new Error(`Failed to load asset metadata (status ${res.status})`)
+                return res.json()
+            })
+            .then(({_embedded}) => {
+                for (const id of batch) {
+                    contractAssetCodes.set(id, null)
+                }
+                for (const entry of _embedded.records) {
+                    for (const key of [entry.name, entry.contract]) {
+                        if (batch.includes(key)) {
+                            contractAssetCodes.set(key, entry.code || null)
+                        }
+                    }
+                }
+            })
+            .catch(e => console.error(e))
+            .finally(() => {
+                for (const id of batch) {
+                    pendingAssetCodes.delete(id)
+                }
+            })
+        for (const id of batch) {
+            pendingAssetCodes.set(id, request)
+        }
+    }
+    return Promise.all(contracts.map(id => pendingAssetCodes.get(id)))
+}
+
+/**
+ * Asset code of a contract-based asset, available after loadContractAssetCodes() call
+ * @param {string} contractAddress
+ * @return {string|null|undefined}
+ */
+export function getContractAssetCode(contractAddress) {
+    return contractAssetCodes.get(contractAddress)
 }
 
 function parseAsset(asset) {

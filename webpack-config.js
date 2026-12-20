@@ -19,7 +19,9 @@ module.exports = initWebpackConfig({
         }
     },
     define: {
-        appVersion: pkgInfo.version
+        appVersion: pkgInfo.version,
+        //StellarExpert API key for local development (production origin is allowlisted on the API side)
+        'process.env.SE_API_TOKEN': process.env.SE_API_TOKEN || ''
     },
     devServer: {
         host: '0.0.0.0',

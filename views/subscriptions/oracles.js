@@ -29,7 +29,7 @@ export async function getSubscriptionDataSources(network) {
                     type: 1
                 },
                 dataSource: 'pubnet',
-                title: 'Stellar Pubnet',
+                title: 'Mainnet Assets',
                 decimals: 14,
                 fee: 10000000,
                 period: 86400000,

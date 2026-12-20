@@ -1,6 +1,7 @@
 autoInstallPeers: true
 
 allowBuilds:
+  '@reown/appkit': false
   blake-hash: false
   bufferutil: false
   core-js: true
@@ -11,11 +12,8 @@ allowBuilds:
   utf-8-validate: false
 
 minimumReleaseAgeExclude:
-  - '@reflector/contract-client@2.0.0 || 2.1.0'
+  - '@reflector/contract-client'
 
-#the build toolchain must be reachable from the project root: webpack resolves `loader: 'babel-loader'` against the
-#compilation context, and the package scripts invoke the `webpack` binary from node_modules/.bin. Everything else
-#stays isolated so transitive packages keep their own dependency versions.
 publicHoistPattern:
   - '*-loader'
   - '@babel/preset-*'

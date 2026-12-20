@@ -22,7 +22,7 @@ export default function OracleLayout({type, children}) {
     </div>
 }
 
-function BeamDescription() {
+export function BeamDescription() {
     return <div>
         <p>
             Beam oracles offer way faster updates with 1 minute granularity and boast the largest selection of available
@@ -37,7 +37,7 @@ function BeamDescription() {
     </div>
 }
 
-function PulseDescription() {
+export function PulseDescription() {
     return <div>
         <p>
             <a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0040.md">SEP40</a>-compatible

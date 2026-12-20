@@ -7,6 +7,7 @@ export default function AuthStateView() {
     const change = useCallback(() => {
         connectWalletsKit('enforceWalletSelection')
             .then(({address}) => setLoggedInAs(address))
+            .catch(() => null) //wallet selection dismissed
     }, [setLoggedInAs])
     return <div>
         {loggedInAs ? <>
