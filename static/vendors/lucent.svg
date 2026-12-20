@@ -1,0 +1,20 @@
+<svg width="512" height="512" viewBox="50 50 460 460" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.6"/>
+            <stop offset="55%" stop-color="#fff" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+    <circle cx="256" cy="252" r="205" fill="url(#glow)"/>
+    <path d="M256 60 L204 204 L256 256 Z" fill="#fff"/>
+    <path d="M256 60 L256 256 L308 204 Z" fill="#fff" opacity="0.72"/>
+    <path d="M452 256 L308 204 L256 256 Z" fill="#fff"/>
+    <path d="M452 256 L256 256 L308 308 Z" fill="#fff" opacity="0.72"/>
+    <path d="M256 452 L308 308 L256 256 Z" fill="#fff"/>
+    <path d="M256 452 L256 256 L204 308 Z" fill="#fff" opacity="0.72"/>
+    <path d="M60 256 L204 308 L256 256 Z" fill="#fff"/>
+    <path d="M60 256 L256 256 L204 204 Z" fill="#fff" opacity="0.72"/>
+    <circle cx="256" cy="256" r="20" fill="#fff" opacity="0.28"/>
+    <circle cx="256" cy="256" r="10" fill="#fff"/>
+</svg>

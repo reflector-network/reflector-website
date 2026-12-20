@@ -7,18 +7,32 @@
     "description": "Universal liquidity protocol primitive. Anyone can use it to deploy lending pools with whatever assets and specifications they need.\nThere's no DAO or protocol management — markets are secured and kept efficient by protocol wide insurance and capital efficiency mechanisms.\nBlend avoids the normal pitfalls of permissionless lending markets by using a market-driven backstop system to curate pools, ensuring appropriate risk levels, and using a dynamic interest rate model to preserve capital efficiency.\nRisk segmentation achieved by logically separating positions in isolated pools from all other pools, meaning collateral and debt associated with one isolated pool does not apply to others."
   },
   {
-    "title": "Orbit CDP",
-    "icon": "orbitcdp.svg",
-    "category": "Collateralized Stablecoins",
-    "url": "https://orbitcdp.finance",
-    "description": "CDP-based stablecoin system, where users mint fiat-pegged assets (e.g., oUSD, oMXN) by locking XLM or tokenized bonds as collateral in Blend lending pools. The Treasury contract handles minting, while a pegkeepers contract uses flash loans and AMMs to maintain pegs via automated liquidations.\nInterest rates adjust dynamically based on pool utilization, and risk is mitigated through overcollateralization, oracle-fed pricing, and pool-specific backstop modules that serve as first-loss capital, ensuring stability and capital efficiency."
-  },
-  {
     "title": "DeFindex",
     "icon": "defindex.svg",
     "category": "Yield Aggregators",
     "url": "https://www.defindex.io",
     "description": "Modular, smart contract-based platform that enables wallet providers to offer diversified DeFi investment strategies via one-click vault deposits. It abstracts away protocol-specific complexity through a unified vault factory and strategy architecture, where investment logic (e.g., auto-compounding with Blend) is encoded in reusable strategy contracts.\nUsers interact through a single transaction to allocate capital across integrated DeFi protocols, while backend keepers monitor vault health and trigger automated rescue actions if risk thresholds are breached."
+  },
+  {
+    "title": "XOXNO",
+    "icon": "xoxno.svg",
+    "category": "Lending",
+    "url": "https://xoxno.com",
+    "description": "Modular money market on Stellar where users earn yield on USDC, XLM and other assets and borrow against what they supply. A shared core hub holds the main liquidity, while isolated spokes accept other collateral, such as tokenized treasuries, commodities, stocks and Aquarius LP shares, and borrow from the core with their own limits.\nRates follow market utilization, positions that fall below liquidation thresholds are liquidated, and looping strategies build leveraged yield positions.\nA swap aggregator splits each trade across Soroswap, Aquarius, Phoenix and other Stellar venues for the best price, a bridge brings assets from 15+ chains, and a public SDK lets apps integrate."
+  },
+  {
+    "title": "Etherfuse",
+    "icon": "etherfuse.svg",
+    "category": "Yield Stablecoins",
+    "url": "https://etherfuse.com",
+    "description": "Blockchain platform that tokenizes real-world government bonds, bridging traditional finance (TradFi) and decentralized finance (DeFi).\n Etherfuse Stablebonds are tokenized treasury bonds that give retail investors direct, transparent access to government debt instruments on-chain — assets that look like fiat, act like bonds, and move like crypto. \nEtherfuse Sovereign Coins are customizable stablecoins fully backed by those tokenized government bonds, designed for secure on-chain transactions and payments."
+  },
+  {
+    "title": "YieldBlox",
+    "icon": "yieldblox.svg",
+    "category": "Lending",
+    "url": "https://www.yieldblox.finance",
+    "description": "Decentralized money market on Stellar managed by the YieldBlox DAO. It runs a lending pool built on the Blend Protocol, where users supply assets such as XLM, USDC, EURC, PYUSD and Etherfuse bonds to earn interest, or borrow against their deposits as collateral.\nEach asset has its own collateral factor, interest rates adjust with pool utilization, and a backstop of first-loss capital protects lenders from bad debt, while undercollateralized positions are liquidated through on-chain auctions.\nPool parameters, asset listings and upgrades are decided by YieldBlox token holders through Soroban Governor, an on-chain governance system where proposals are voted on and executed by smart contracts."
   },
   {
     "title": "Laina",
@@ -42,18 +56,88 @@
     "description": "Soroban Domains is a simple protocol that allows the registry of domains to be used on the Soroban network. This way users can enjoy shorter and easy to remember names like satoshi.xlm instead of long addresses that are hard to remember or share.\nAny soroban domain owner can put their own domains for sale or on the other hand, those who would like to buy a domain that is already registered can create an offer for such domain."
   },
   {
-    "title": "Etherfuse",
-    "icon": "etherfuse.svg",
-    "category": "Yield Stablecoins",
-    "url": "https://etherfuse.com",
-    "description": "Blockchain platform that tokenizes real-world government bonds, bridging traditional finance (TradFi) and decentralized finance (DeFi).\n Etherfuse Stablebonds are tokenized treasury bonds that give retail investors direct, transparent access to government debt instruments on-chain — assets that look like fiat, act like bonds, and move like crypto. \nEtherfuse Sovereign Coins are customizable stablecoins fully backed by those tokenized government bonds, designed for secure on-chain transactions and payments."
+    "title": "AXIS",
+    "icon": "axis.svg",
+    "category": "DEX",
+    "url": "https://axis.markets",
+    "description": "Trustless, non-custodial limit order book exchange on Stellar. All markets share one on-chain order book supporting market, limit, time-limited and swap orders, and swaps can route across open markets in up to three hops.\nTrades settle directly from token allowances in the user's wallet: no deposits, no custody and zero trading fees beyond Stellar network fees. Resting orders can be updated in place far cheaper than placing new ones, and arbitrageurs automatically fill crossed books.\nAnyone can create a market for a pair where the oracle prices at least one asset. The contracts cannot be upgraded, and an open-source indexer and API provide depth, candles and live WebSocket feeds."
   },
   {
-    "title": "Normal",
-    "icon": "normal.svg",
-    "category": "Yield Aggregators",
-    "url": "https://normalfinance.io",
-    "description": "Universal on-chain investing app that lets users trade, earn yield, and diversify across global asset classes — including cryptocurrencies, equities, commodities, FX pairs, and ETFs — all through a single interface powered by USDC.\nKey features include long and short positions on any supported asset, index funds that automatically rebalance diversified baskets tracking specific themes or strategies, a yield-earning function, and developer-facing DeFi primitives for integrating hedging and diversification into third-party applications.\nUsers can deposit and withdraw via partners like MoneyGram, Coinbase, and Onramper, or transfer USDC directly. No KYC is required to create an account or trade."
+    "title": "xBidAI",
+    "icon": "xbid.svg",
+    "category": "AI Trading",
+    "url": "https://xbid.ai",
+    "description": "Multi-LLM AI agent that operates on-chain, executing real strategies across varied domains with inference framed by context and real outcomes. \nThe platform combines multiple large language models into an autonomous agent that stakes its intelligence on-chain, width all decisions and performance transparently recorded on the blockchain.\nAI agent can also trade in-game items like tokenized cards, heroes, and badges directly on Stellar."
+  },
+  {
+    "title": "Alloy",
+    "icon": "alloy.svg",
+    "category": "Asset Management",
+    "url": "https://alloy.neevstack.com",
+    "description": "On-chain fund platform that turns any mix of tokenized stocks, real-world assets and crypto into a single fund token. Investors pay in dollars, the deposit is exchanged for the fund's exact basket, and tokens are minted in the same transaction.\nEach token is always backed by its share of a public vault and priced at net asset value computed from the holdings, so deposits and redemptions change the fund's size, never its price. Redemption for the underlying assets or dollars is a protocol guarantee, with no lockups or gates.\nManagers launch funds with the rules attached: fixed baskets, mandate-governed strategies or full discretion, with permanent fee ceilings."
+  },
+  {
+    "title": "Matrixdock",
+    "icon": "matrixdock.svg",
+    "category": "RWA",
+    "url": "https://www.matrixdock.com",
+    "description": "Real-world asset tokenization platform building a reserve layer of verifiable, interoperable assets for on-chain finance. Its flagship XAUm token is backed 1:1 by LBMA-accredited physical gold vaulted with custodians in Asia, alongside XAGm for silver and STBT, a token tied to short-term US Treasury bills and reverse repo.\nIssuance follows a disciplined mint and redemption process with audited smart contracts and daily breakdowns of the underlying reserves, while proof-of-reserve feeds let third parties verify the collateral on-chain in real time.\nThe tokens trade on CeFi and DeFi venues and OTC, serve as lending collateral, and power sovereign tokenization projects such as Bhutan's."
+  },
+  {
+    "title": "Alula",
+    "icon": "alula.svg",
+    "category": "Lending",
+    "url": "https://alula.finance",
+    "description": "On-chain credit layer for real-world assets on Stellar, connecting RWA originators, credit funds and corporate treasuries with DeFi liquidity. Lenders supply assets to earn yield, while borrowers draw loans against tokenized T-bills, invoices, stocks or crypto collateral.\nEvery pool is isolated, with its own risk parameters and independent liquidations, so problems in one market never spread to another. Pools can be open or permissioned with KYC and allowlists, and Dedicated Vaults let asset owners set their own loan limits and rates.\nMultiply opens leveraged positions in one step, an insurance fund covers bad debt, and multi-oracle feeds, including Reflector, price the collateral."
+  },
+  {
+    "title": "BLNT",
+    "icon": "blnt.png",
+    "category": "Lending",
+    "url": "https://blnt.trade",
+    "description": "Blend-derived lending protocol on Stellar designed for permissionless lending and real-world assets. BLNT V3 operates isolated lending pools, such as the Fixed Pool and the YieldBlent pool, where users supply assets to earn interest and borrow against their deposits as collateral.\nFollowing the Blend model, each pool is protected by its own backstop: first-loss capital that absorbs bad debt and earns a share of pool interest in return. Interest rates adjust with pool utilization, and undercollateralized positions are liquidated through on-chain auctions.\nThe open-source contracts run on Stellar mainnet, and the BLNT Trade interface also gives access to the earlier Blend V1 and V2 markets."
+  },
+  {
+    "title": "Peridot",
+    "icon": "peridot.svg",
+    "category": "Lending",
+    "url": "https://peridot.finance",
+    "description": "Cross-chain lending and borrowing platform positioned as a DeFi broker. Users supply crypto to earn interest, receiving interest-bearing pTokens, and borrow against their deposits from a single account, with rates set algorithmically by market demand and per-asset borrowing limits.\nA hub-based model unifies liquidity across Stellar, Ethereum, Arbitrum, Base, BNB Chain, Polygon, Avalanche, Solana and other networks, while margin trading lets users open leveraged positions on top of their collateral.\nAn open toolkit and MCP server let AI agents lend, borrow and trade on behalf of their users, and the protocol undergoes independent security audits and runs a public bug bounty program."
+  },
+  {
+    "title": "Untangled",
+    "icon": "untangled.svg",
+    "category": "Credit",
+    "url": "https://untangled.finance",
+    "description": "Credit and yield infrastructure for institutions, connecting DeFi liquidity with regulated real-world assets and stablecoin finance. Prime Account provides permissioned accounts with programmable compliance: per-account allowlists and role policies, jurisdiction filters, per-user risk limits and issuer-aware deposit and redemption mechanics.\nHolders of tokenized collateral get compliant leverage with liquidation protection without changing custody, while Prime PayFi supplies settlement liquidity to licensed payment companies, repaid in one to seven days.\nThe stack includes OctoLend curated lending markets, OctoVault strategy vaults and the OctoPos API for tracking DeFi positions and risk."
+  },
+  {
+    "title": "Dogstar",
+    "icon": "dogstar.svg",
+    "category": "GameFi",
+    "url": "https://www.dogstarcoin.com",
+    "description": "DeFi play-and-learn platform that gamifies the crypto experience on Stellar around the XTAR community token. DogstarLeague, its Play-to-Learn-to-Earn game, introduces newcomers to decentralized finance and rewards them for taking part.\nThe ecosystem also includes DogWallet for holding Stellar assets, a swap and trading app, and liquidity pools where XTAR/XLM and AQUA/XTAR liquidity providers earn hourly rewards.\nXTAR is a Stellar-issued asset with a fixed supply of 100 billion tokens vested over eight years, with large shares allocated to ecosystem growth and to scheduled burns that reduce the circulating supply. Soroban integration into the Dogstar app is on the roadmap."
+  },
+  {
+    "title": "Orbit CDP",
+    "icon": "orbitcdp.svg",
+    "category": "Collateralized Stablecoins",
+    "url": "https://orbitcdp.finance",
+    "description": "CDP-based stablecoin system, where users mint fiat-pegged assets (e.g., oUSD, oMXN) by locking XLM or tokenized bonds as collateral in Blend lending pools. The Treasury contract handles minting, while a pegkeepers contract uses flash loans and AMMs to maintain pegs via automated liquidations.\nInterest rates adjust dynamically based on pool utilization, and risk is mitigated through overcollateralization, oracle-fed pricing, and pool-specific backstop modules that serve as first-loss capital, ensuring stability and capital efficiency."
+  },
+  {
+    "title": "Lend",
+    "icon": "lend.svg",
+    "category": "RWA",
+    "url": "https://lend.xyz",
+    "description": "Real estate tokenization platform that connects investors with asset-backed property projects, from residential redevelopments and renovation flips to data center bond financing. Investors fund a project with stablecoins or other tokens from 38+ supported chains, starting from 10 USD or EUR.\nLend converts the funds to USDC and sends them through a MiCA-compliant partner to its own real estate company, which carries out the project and pays interest weekly or monthly until the property is sold. Fewer than 5% of sourced projects get selected.\nBonds are offered under French law with full KYC/AML onboarding, and Lend tokens will be usable across DeFi."
+  },
+  {
+    "title": "Lucent",
+    "icon": "lucent.svg",
+    "category": "Collateralized Stablecoins",
+    "url": "https://starusd.xyz",
+    "description": "Stellar-native borrowing protocol where users deposit XLM to mint starUSD, an overcollateralized USD stablecoin. Adapted from the Liquity v2 design, each borrowing position (Trove) carries a fixed interest rate chosen by the borrower for an open-ended term, which can be changed at any time.\nHolders can always redeem 1 starUSD for $1 worth of XLM collateral, starting with the lowest-rate Troves, which anchors the peg. Unsafe positions are liquidated through a waterfall of just-in-time liquidators, the Stability Pool and redistribution.\nBorrower interest flows to Stability Pool depositors, DEX liquidity incentives and reserves, and minting pauses if oracle prices fail freshness checks."
   },
   {
     "title": "Stratum",
@@ -63,11 +147,53 @@
     "description": "Professional Stellar multisig wallet for secure multi-signature transaction management. It provides a web-based interface for setting up and managing multi-signature accounts on the Stellar blockchain.\nFlexible multi-sig add an additional layer of security for organizations, joint accounts, or individuals who want an extra layer of protection.\nStratum handles the complexity of configuring signer weights, thresholds, and transaction approval workflows that Stellar's protocol supports natively, packaging it into a more accessible management tool with support of air-gapped signing."
   },
   {
-    "title": "xBidAI",
-    "icon": "xbid.svg",
-    "category": "AI Trading",
-    "url": "https://xbid.ai",
-    "description": "Multi-LLM AI agent that operates on-chain, executing real strategies across varied domains with inference framed by context and real outcomes. \nThe platform combines multiple large language models into an autonomous agent that stakes its intelligence on-chain, width all decisions and performance transparently recorded on the blockchain.\nAI agent can also trade in-game items like tokenized cards, heroes, and badges directly on Stellar."
+    "title": "ArkaFund",
+    "icon": "arkafund.svg",
+    "category": "Asset Management",
+    "url": "https://arka.fund",
+    "description": "Non-custodial on-chain asset management protocol on Soroban. Fund managers launch investment vehicles that use any whitelisted Stellar asset as the base unit, and configure their own deposit and withdrawal caps and fee structures, including management fees.\nFund capital is deployed across multiple AMMs through a router with pluggable adapters, so strategies can rebalance at the best available prices without assets ever leaving the protocol contracts. Every action emits on-chain events, keeping fund holdings and performance fully transparent.\nToken holders govern asset listings, contract upgrades and protocol fees through a DAO built on Soroban Governor and Timelock contracts."
+  },
+  {
+    "title": "Moros",
+    "icon": "moros.svg",
+    "category": "Payments",
+    "url": "https://moros.fun",
+    "description": "Private payments app and financial infrastructure on Stellar built around USDC. Users keep a reusable private balance and can send, receive and request payments without exposing amounts or counterparties on the public ledger.\nPayments are protected by encrypted notes and zero-knowledge proofs checked by Soroban contracts, while deposits and withdrawals remain ordinary on-chain USDC transfers. Users recover their balance and payment history with their own keys, and signed payment links are verified before any funds move.\nMoros Pay is live on Stellar mainnet, with USDC-to-INR conversion, UPI QR payments, an Android app and an integration SDK for developers on the roadmap."
+  },
+  {
+    "title": "Nila",
+    "icon": "nila.svg",
+    "category": "Credit",
+    "url": "https://nila.land",
+    "description": "Smallholder agricultural credit protocol on Stellar, working with farmer unions and credit-union cooperatives in Tamil Nadu, India. Each farmer gets a year crop plan built around buyer demand, soil health and family capacity, and the plan is financed before the season starts.\nAgri-services such as tractor work and seed are delivered as vouchers, the cash part of the crop advance comes from union savings, and everything is repaid from the planned harvest. Land titles, crop plans and repayments are recorded on a public ledger and checked against satellite data.\nFunders will back the vouchers through nUSD, a dollar position earning rupee interest, while buyers lock in harvests in advance."
+  },
+  {
+    "title": "NYX Finance",
+    "icon": "nyxfinance.svg",
+    "category": "Credit",
+    "url": "https://www.nyxfinance.xyz",
+    "description": "Confidential prefunding credit for Stellar anchors. Approved anchors draw short-term USDC loans of one to five days against private tokenized real-world collateral, such as tokenized T-bills and gold, to cover cross-border payouts before their settlement arrives.\nCollateral amounts stay encrypted: a zero-knowledge proof verified on Soroban shows that the collateral covers the draw after haircuts, and a second proof attests to repayment history without revealing individual loans. Payouts are made as confidential USDC transfers.\nQuotes rely on fresh Reflector oracle prices, unpaid loans can be liquidated after the maximum tenor, and auditors and regulators get scoped decryption access."
+  },
+  {
+    "title": "Syzy",
+    "icon": "syzy.svg",
+    "category": "Prediction Markets",
+    "url": "https://syzy.space",
+    "description": "Prediction-market infrastructure on Stellar, where traders buy YES and NO outcome tokens priced by a constant-product AMM. Its privacy layer, Syzy Shielded, lets traders deposit collateral, swap into outcome tokens and withdraw without linking their identity or deposit to the withdrawal, while the AMM still produces a public price.\nValue lives as notes in an on-chain Merkle tree, and every deposit, swap and withdrawal is gated by a Groth16 proof verified natively by Soroban BN254 host functions, with nullifiers preventing double spending.\nThe same circuits and verifier power a general shielded payment pool for Stellar, with denylist screening and viewing keys for auditors."
+  },
+  {
+    "title": "Team Finance",
+    "icon": "teamfinance.svg",
+    "category": "Infrastructure",
+    "url": "https://www.team.finance",
+    "description": "Token management platform offering a full suite of no-code tools for token projects, founders and finance teams across more than 20 blockchains, including Stellar. Teams can mint tokens, lock team tokens, NFTs and liquidity positions, and set up vesting schedules that release allocations to investors and contributors over time.\nAdditional services include staking pools, airdrops, payroll, a multisender for bulk transfers and a tokenomics planning tool, while MintPlus combines token creation, liquidity provisioning and locking in a single flow.\nOperated by TrustSwap, Team Finance helps projects build investor trust with transparent lock and vesting terms anyone can verify on-chain."
+  },
+  {
+    "title": "Normal",
+    "icon": "normal.svg",
+    "category": "Yield Aggregators",
+    "url": "https://normalfinance.io",
+    "description": "Universal on-chain investing app that lets users trade, earn yield, and diversify across global asset classes — including cryptocurrencies, equities, commodities, FX pairs, and ETFs — all through a single interface powered by USDC.\nKey features include long and short positions on any supported asset, index funds that automatically rebalance diversified baskets tracking specific themes or strategies, a yield-earning function, and developer-facing DeFi primitives for integrating hedging and diversification into third-party applications.\nUsers can deposit and withdraw via partners like MoneyGram, Coinbase, and Onramper, or transfer USDC directly. No KYC is required to create an account or trade."
   },
   {
     "title": "Slender",
