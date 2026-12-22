@@ -1,0 +1,31 @@
+.asset-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+
+  //long names must not push the price out of the row, the domain gets truncated first
+  b, .asset-domain {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    flex: none;
+    max-width: 100%;
+  }
+}
+
+.asset-domain {
+  min-width: 0;
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #a3b3b8;
+}
+
+.dd-list .asset-label b {
+  font-weight: inherit;
+}

@@ -212,14 +212,6 @@
   border-bottom: 1px solid var(--color-alt-border);
   font-size: 1.5rem;
 
-  //long asset names must not push the price out of the row
-  b {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .text-monospace {
     flex-shrink: 0;
     animation: price-flash 2s ease-out;
@@ -239,7 +231,7 @@
 
 .live-feed-prices {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 3.2rem;
   align-content: start;
   margin-top: 1.4rem;
@@ -252,6 +244,19 @@
 
   .price-row {
     height: 3.6rem;
+  }
+
+  //leave more room for home domains in narrow columns
+  @container (max-width: 560px) {
+    column-gap: 2.4rem;
+
+    .price-row {
+      gap: 0.8rem;
+    }
+  }
+
+  @container (max-width: 400px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   @media (max-width: $responsive-mobile-browser-width) {

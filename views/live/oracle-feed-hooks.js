@@ -4,9 +4,9 @@ import {
     fetchContractInfo,
     fetchContractUpdates,
     fetchOracleConfig,
+    getAssetMeta,
     getBaseAssetCode,
-    getContractAssetCode,
-    loadContractAssetCodes
+    loadAssetMeta
 } from '../contract/oracle-contract-data'
 
 const configCache = new Map()
@@ -97,7 +97,7 @@ export function getTimeframe(contract) {
  * @return {Promise<{timestamp: number, prices: {asset: string, price: string, type: string}[]}>}
  */
 async function fetchLatestPrices(contract, network, depth) {
-    const updates = await fetchUpdatesWithAssetCodes(contract, network, depth)
+    const updates = await fetchUpdatesWithAssetMeta(contract, network, depth)
     const prices = new Map()
     let timestamp = 0
     for (const {updates: update} of updates) { //from the most recent to the oldest
@@ -115,16 +115,16 @@ async function fetchLatestPrices(contract, network, depth) {
 }
 
 /**
- * Fetch recent updates together with codes of contract-based assets, so getAssetCode() can display them right away
+ * Fetch recent updates together with assets metadata, so getAssetCode() and getAssetDomain() can display it right away
  * @param {{}} contract
  * @param {string} network
  * @param {number} limit
  * @return {Promise<{}[]>}
  */
-async function fetchUpdatesWithAssetCodes(contract, network, limit) {
+async function fetchUpdatesWithAssetMeta(contract, network, limit) {
     const [updates] = await Promise.all([
         fetchContractUpdates(contract.contractId, network, {limit}, contract.assets, contract.baseAsset),
-        loadContractAssetCodes(network, contract.assets)
+        loadAssetMeta(network, contract.assets)
     ])
     return updates
 }
@@ -207,7 +207,7 @@ export function useFeedHistory(contract, network, limit = 20) {
         let timer
         const timeframe = getTimeframe(contract)
         const load = () => {
-            fetchUpdatesWithAssetCodes(contract, network, limit)
+            fetchUpdatesWithAssetMeta(contract, network, limit)
                 .then(updates => {
                     if (!active)
                         return
@@ -341,17 +341,34 @@ export function getAssetCode(asset) {
     if (!asset)
         return ''
     if (isValidContract(asset))
-        return getContractAssetCode(asset) || shortAddress(asset)
+        return getAssetMeta(asset)?.code || shortAddress(asset)
     return asset.split(':')[0]
+}
+
+/**
+ * Home domain of a Stellar asset, allows to distinguish assets with the same code
+ * @param {string} asset - 'XLM', asset in CODE:ISSUER format, or a contract address
+ * @return {string} - Shortened issuer (contract) address if the asset has no home domain
+ */
+export function getAssetDomain(asset) {
+    if (asset === 'XLM')
+        return 'stellar.org'
+    const meta = getAssetMeta(asset)
+    if (meta?.domain)
+        return meta.domain
+    if (isValidContract(asset))
+        return meta?.code ? shortAddress(asset, 4) : '' //the address is already displayed instead of the code
+    return shortAddress(asset.split(':')[1], 4)
 }
 
 /**
  * Short form of a contract address
  * @param {string} address
+ * @param {number} [chars] - Number of characters to keep on each side
  * @return {string}
  */
-export function shortAddress(address) {
-    return address.substring(0, 6) + '…' + address.substring(address.length - 6)
+export function shortAddress(address, chars = 6) {
+    return address.substring(0, chars) + '…' + address.substring(address.length - chars)
 }
 
 /**

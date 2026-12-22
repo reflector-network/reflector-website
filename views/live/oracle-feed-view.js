@@ -4,9 +4,10 @@ import {Dropdown, usePageMetadata, useParams} from '@stellar-expert/ui-framework
 import {OracleDescription, OracleSource, getOracleTypeName} from '../contract/oracle-source'
 import {BeamDescription, PulseDescription} from './oracle-layout-view'
 import {ContractLink, useOracleProps} from './oracle-props'
+import AssetLabel from './asset-label'
 import PriceChart from './price-chart'
 import UpdateCountdown from './update-countdown'
-import {formatPrice, formatUtcTime, getAssetCode, getBaseCode, getTimeframe, splitPrice, useFeedHistory, useOracleConfig} from './oracle-feed-hooks'
+import {formatPrice, formatUtcTime, getAssetCode, getAssetDomain, getBaseCode, getTimeframe, splitPrice, useFeedHistory, useOracleConfig} from './oracle-feed-hooks'
 import './oracle-pages.scss'
 
 export default function OracleFeedView() {
@@ -73,6 +74,7 @@ function OracleFeedExplorer({contract, network}) {
 
     const assets = useMemo(() => {
         const keys = (contract.assets || []).map(a => a.code)
+        const stellarAssets = new Set((contract.assets || []).filter(a => a.type === 1).map(a => a.code))
         for (const update of history || []) {
             for (const key of Object.keys(update.prices)) {
                 if (!keys.includes(key)) {
@@ -88,14 +90,19 @@ function OracleFeedExplorer({contract, network}) {
                     series.push({timestamp: update.timestamp, price: parseFloat(price)})
                 }
             }
-            return {key, code: getAssetCode(key), series} //series in reverse chronological order
+            return {
+                key,
+                code: getAssetCode(key),
+                domain: stellarAssets.has(key) ? getAssetDomain(key) : '',
+                series //in reverse chronological order
+            }
         })
             //recently quoted assets first, assets without quotes last (stable sort keeps the config order for ties)
             .sort((a, b) => (b.series[0]?.timestamp || 0) - (a.series[0]?.timestamp || 0))
     }, [contract, history])
 
     const current = assets.find(a => a.key === selected) || assets.find(a => a.series.length) || assets[0]
-    const dropdownOptions = useMemo(() => assets.map(a => ({value: a.key, title: a.code})), [assets])
+    const dropdownOptions = useMemo(() => assets.map(a => ({value: a.key, title: <AssetLabel code={a.code} domain={a.domain}/>})), [assets])
 
     if (!history)
         return <div className="segment"><div className="loader"/></div>
@@ -123,7 +130,7 @@ function OracleFeedExplorer({contract, network}) {
             <div className="oracle-assets-list">
                 {assets.map(a => <button key={a.key} type="button" aria-pressed={a === current} title={a.key}
                                          className={cn({active: a === current})} onClick={() => setSelected(a.key)}>
-                    <b>{a.code}</b>
+                    <AssetLabel code={a.code} domain={a.domain}/>
                     <span className="oracle-asset-price">
                         <PriceValue price={a.series[0]?.price}/>
                         <PriceChange series={a.series}/>
@@ -134,9 +141,13 @@ function OracleFeedExplorer({contract, network}) {
         <div className="segment oracle-chart">
             <div className="oracle-chart-header">
                 <div className="oracle-chart-symbol">
-                    <h2 className="desktop-only" title={current.key}>{current.code}</h2>
+                    <h2 className="desktop-only" title={current.key}>
+                        {current.code}{' '}
+                        {!!current.domain && <span className="asset-domain">{current.domain}</span>}
+                    </h2>
                     <h2 className="mobile-only">
-                        <Dropdown options={dropdownOptions} value={current.key} onChange={setSelected}/>
+                        <Dropdown options={dropdownOptions} value={current.key} title={current.code} onChange={setSelected}/>
+                        {!!current.domain && <span className="asset-domain">{current.domain}</span>}
                     </h2>
                     <div className="oracle-chart-price text-monospace">
                         {latest ? <PriceValue price={latest.price} base={base}/> : '—'}
@@ -145,7 +156,7 @@ function OracleFeedExplorer({contract, network}) {
                 <UpdateCountdown timestamp={history[0]?.timestamp} timeframe={getTimeframe(contract)}/>
             </div>
             <PriceChart series={chronological}
-                        label={`${current.code} price in ${base} over the last ${chronological.length} updates`}/>
+                        label={`${current.code}${current.domain ? ` (${current.domain})` : ''} price in ${base} over the last ${chronological.length} updates`}/>
             {stats.length > 0 && <dl className="oracle-chart-stats">
                 {stats.map(([label, value]) => <div key={label}>
                     <dt>{label}</dt>

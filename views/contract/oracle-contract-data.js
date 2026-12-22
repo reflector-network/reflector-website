@@ -1,5 +1,5 @@
 import {Contract, Horizon, Networks, rpc, xdr, Asset, scValToNative} from '@stellar/stellar-sdk'
-import {isValidContract, stringifyQuery} from '@stellar-expert/ui-framework'
+import {AssetDescriptor, isValidContract, stringifyQuery} from '@stellar-expert/ui-framework'
 
 const orchestrators = {
     public: 'https://orchestrator.reflector.network',
@@ -109,61 +109,69 @@ function resolveContractAsset(network, allAssets, contractAsset) {
     return res
 }
 
-//contract IDs are network-specific, so a single cache serves both networks
-const contractAssetCodes = new Map() //contract address -> asset code from the metadata (null if the token has none)
-const pendingAssetCodes = new Map() //contract address -> metadata request promise
+/**
+ * @typedef {{}} OracleAssetMeta
+ * @property {string} [code] - Asset code
+ * @property {string} [domain] - Home domain of the issuer
+ */
 
 /**
- * Load asset codes of the contract-based (SEP-41) oracle assets from StellarExpert asset metadata
+ * Assets metadata, shared between networks (contains only assets with a metadata record)
+ * @type {Map<string, OracleAssetMeta>}
+ */
+const assetMeta = new Map()
+const assetMetaRequests = new Map() //network+asset -> metadata request promise
+
+/**
+ * Load metadata (code and home domain) of the Stellar assets quoted by the oracle from StellarExpert
  * @param {string} network
  * @param {{code: string, type: number}[]} assets - assets from the oracle config
- * @return {Promise} - Never rejects, so a metadata failure doesn't block prices (unresolved codes are retried on the next call)
+ * @return {Promise} - Never rejects, so a metadata failure doesn't block prices (failed requests are retried on the next call)
  */
-export function loadContractAssetCodes(network, assets) {
-    const contracts = (assets || [])
-        .filter(a => a.type === 1 && isValidContract(a.code))
+export function loadAssetMeta(network, assets) {
+    const stellarAssets = (assets || [])
+        .filter(a => a.type === 1 && a.code !== 'XLM')
         .map(a => a.code)
-    const missing = contracts.filter(id => !contractAssetCodes.has(id) && !pendingAssetCodes.has(id))
+    const missing = stellarAssets.filter(asset => !assetMetaRequests.has(network + asset))
     for (let i = 0; i < missing.length; i += 50) {
         const batch = missing.slice(i, i + 50)
-        const request = fetch(`${window.explorerApiOrigin}/explorer/${network}/asset/meta${stringifyQuery({asset: batch})}`)
-            .then(res => {
-                if (!res.ok)
-                    throw new Error(`Failed to load asset metadata (status ${res.status})`)
-                return res.json()
-            })
-            .then(({_embedded}) => {
-                for (const id of batch) {
-                    contractAssetCodes.set(id, null)
-                }
-                for (const entry of _embedded.records) {
-                    for (const key of [entry.name, entry.contract]) {
-                        if (batch.includes(key)) {
-                            contractAssetCodes.set(key, entry.code || null)
-                        }
-                    }
+        const request = fetchAssetMeta(network, batch)
+            .catch(e => {
+                console.error(e)
+                for (const asset of batch) {
+                    assetMetaRequests.delete(network + asset)
                 }
             })
-            .catch(e => console.error(e))
-            .finally(() => {
-                for (const id of batch) {
-                    pendingAssetCodes.delete(id)
-                }
-            })
-        for (const id of batch) {
-            pendingAssetCodes.set(id, request)
+        for (const asset of batch) {
+            assetMetaRequests.set(network + asset, request)
         }
     }
-    return Promise.all(contracts.map(id => pendingAssetCodes.get(id)))
+    return Promise.all(stellarAssets.map(asset => assetMetaRequests.get(network + asset)))
+}
+
+async function fetchAssetMeta(network, batch) {
+    //metadata records are identified by the fully qualified asset name or by the contract address
+    const names = new Map(batch.map(asset => [AssetDescriptor.parse(asset).toFQAN(), asset]))
+    const res = await fetch(`${window.explorerApiOrigin}/explorer/${network}/asset/meta${stringifyQuery({asset: [...names.keys()]})}`)
+    if (!res.ok)
+        throw new Error(`Failed to load asset metadata (status ${res.status})`)
+    const {_embedded} = await res.json()
+    for (const {name, contract, code, domain} of _embedded.records) {
+        for (const key of [name, contract]) {
+            if (names.has(key)) {
+                assetMeta.set(names.get(key), {code, domain})
+            }
+        }
+    }
 }
 
 /**
- * Asset code of a contract-based asset, available after loadContractAssetCodes() call
- * @param {string} contractAddress
- * @return {string|null|undefined}
+ * Asset metadata, available after loadAssetMeta() call
+ * @param {string} asset - asset in CODE:ISSUER format or a contract address
+ * @return {OracleAssetMeta|undefined}
  */
-export function getContractAssetCode(contractAddress) {
-    return contractAssetCodes.get(contractAddress)
+export function getAssetMeta(asset) {
+    return assetMeta.get(asset)
 }
 
 function parseAsset(asset) {

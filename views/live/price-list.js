@@ -1,6 +1,7 @@
 import React from 'react'
 import cn from 'classnames'
-import {getAssetCode, splitPrice} from './oracle-feed-hooks'
+import AssetLabel from './asset-label'
+import {getAssetCode, getAssetDomain, splitPrice} from './oracle-feed-hooks'
 
 /**
  * Latest prices list
@@ -22,10 +23,10 @@ export default function PriceList({latest, limit, className}) {
     </div>
 }
 
-export function PriceRow({asset, price}) {
+export function PriceRow({asset, price, type}) {
     const {int, fraction} = splitPrice(price)
-    return <div className="price-row">
-        <b title={asset}>{getAssetCode(asset)}</b>
+    return <div className="price-row" title={asset}>
+        <AssetLabel code={getAssetCode(asset)} domain={type === 'Stellar' ? getAssetDomain(asset) : ''}/>
         <span className="text-monospace">{int}{!!fraction && <span className="price-fraction">.{fraction}</span>}</span>
     </div>
 }

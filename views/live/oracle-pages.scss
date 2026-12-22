@@ -340,10 +340,6 @@
     }
 
     b {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
       font: 400 1.8rem $font-face-header;
     }
   }
@@ -398,6 +394,12 @@
 .oracle-chart-symbol {
   h2 {
     font-size: 2.6rem;
+
+    .asset-domain {
+      margin-left: 0.4rem;
+      font-family: $font-face-primary;
+      font-size: 1.4rem;
+    }
   }
 
   @media (max-width: $responsive-mobile-browser-width) {
@@ -406,6 +408,14 @@
     justify-content: space-between;
     align-items: center;
     gap: 1.2rem;
+
+    //no room for the domain next to the code and price on small screens
+    h2 .asset-domain {
+      display: block;
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
   }
 }
 
